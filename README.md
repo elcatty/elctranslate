@@ -4,6 +4,7 @@
 
 - 扩展目录：`E:\工作\tools\翻译工具\elctranslate`
 - GitHub：[elcatty/elctranslate](https://github.com/elcatty/elctranslate)
+- 发布包：[Release v1.2.0](https://github.com/elcatty/elctranslate/releases/tag/v1.2.0)
 - 安装与使用：[使用说明.md](./使用说明.md)
 - 当前版本：`1.2.0`
 - 已验证环境：Microsoft Edge `159.0.4402.72`（Windows）
