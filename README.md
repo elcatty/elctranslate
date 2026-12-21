@@ -4,9 +4,9 @@
 
 - 扩展目录：`E:\工作\tools\翻译工具\elctranslate`
 - GitHub：[elcatty/elctranslate](https://github.com/elcatty/elctranslate)
-- 发布包：[Release v1.2.0](https://github.com/elcatty/elctranslate/releases/tag/v1.2.0)
+- 发布包：[Release v1.2.1](https://github.com/elcatty/elctranslate/releases/tag/v1.2.1)
 - 安装与使用：[使用说明.md](./使用说明.md)
-- 当前版本：`1.2.0`
+- 当前版本：`1.2.1`
 - 已验证环境：Microsoft Edge `159.0.4402.72`（Windows）
 
 ## 1. 原压缩包是做什么的
@@ -61,6 +61,7 @@
 - **词典详解**：选中英文单词或短语后，工具条出现“词典”，显示音标、按词性分组的多个义项、词形变化、短语搭配、双语例句、同义词、派生词、英文释义、词源和考试标签；结果缓存 7 天。
 - **独立词典页**：扩展图标 → “词典”，或侧边栏“查词典”，可输入单词查询，支持复制/导出 Markdown 和朗读单词。
 - **词典开关与隐私**：设置 → 阅读偏好 → “在线词典详解”可关闭；网站规则为“仅限本地”时跳过在线词典。
+- **修复搜索结果漏译（1.2.1）**：短标题链接不再被误判为按钮；带 `line-clamp` / `ellipsis` 的摘要会把译文插到原文块后面；屏幕内可见但 `IntersectionObserver` 未标记为 near 的段落也会优先翻译。
 
 ## 4. 目录结构
 
@@ -102,6 +103,7 @@ E:\工作\tools\翻译工具\
 - 词典独立页查询 `run`：显示 46 个详细义项、27 条短语，覆盖 v. / n. / 人名等多个分组；
 - 划词选中 `Attention`：工具条出现“词典”按钮，点击后在页面浮窗内显示完整词条；
 - 词典结果缓存命中（第二次查询显示“本机缓存”）；
+- 英文版 Bing 搜索页首屏结果标题和摘要翻译完整，带 `line-clamp` 的摘要译文显示在原文块下方；
 - 扩展脚本全部通过 `node --check`，`manifest.json` 通过 JSON 解析。
 
 测试脚本位于 `E:\工作\ai相关内容\elctranslate\scripts\`。

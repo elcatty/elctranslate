@@ -455,16 +455,20 @@
         'word-break:normal','overflow-wrap:anywhere','margin:.22em 0 .34em','user-select:text'
       ].map(rule => rule+'!important;').join('');
     }
-    const isButton = owner.matches(control) || owner.closest('nav,[role="navigation"],button') ||
+    const isHeading = owner.matches('h1,h2,h3,h4,h5,h6,[role="heading"]');
+    const isButton = !p.outside && !isHeading && (owner.matches(control) || owner.closest('nav,[role="navigation"],button') ||
       (p.anchor.nodeType === 1 && p.anchor.matches('a') && p.text.length < 28 &&
-       !owner.matches('p,li,dd,dt,blockquote,article,section') && owner.getBoundingClientRect().height < 48);
+       !owner.matches('p,li,dd,dt,blockquote,article,section') && owner.getBoundingClientRect().height < 48));
     applyZhStyle(span, owner, p.text.length, isButton);
     const before = isButton && owner.getBoundingClientRect();
     protectScroll(owner,() => {
       renderTranslationContent(span, result.text, p.inlines);
       span.dataset.lumeQuality = result.quality || 'quick';
       span.title = qualityName(result) + (result.cached ? ' · 已缓存' : '') + ' · 选中文字查看更多操作';
-      if (!span.isConnected) p.anchor.after(span);
+      if (!span.isConnected) {
+        if (p.outside) owner.after(span);
+        else p.anchor.after(span);
+      }
       if (isButton && (owner.scrollWidth > owner.clientWidth+2 || owner.scrollHeight > owner.clientHeight+2 ||
         owner.getBoundingClientRect().height > before.height+3 || owner.getBoundingClientRect().width > before.width+3)) {
         p.skip = true; span.remove();
@@ -482,12 +486,13 @@
     if (!valid(p) || !inEnglish(p.owner)) return false;
     const st = getComputedStyle(p.owner);
     if (!visible(p.owner)) return false;
-    const tight = st.whiteSpace === 'nowrap' || st.textOverflow === 'ellipsis' || Number(st.webkitLineClamp)>0;
+    const clamp = st.whiteSpace === 'nowrap' || st.textOverflow === 'ellipsis' || Number(st.webkitLineClamp)>0;
     const row = /flex/.test(st.display) && !st.flexDirection.startsWith('column');
     const controlLike = p.owner.closest(control) || p.anchor.nodeType === 1 && p.anchor.matches('nav a');
-    if (tight || row || /grid/.test(st.display) || controlLike && p.owner.clientHeight < parseFloat(st.fontSize)*2.4) {
+    if (row || /grid/.test(st.display) || controlLike && (clamp || p.owner.clientHeight < parseFloat(st.fontSize)*2.4)) {
       p.skip = true; tasks.delete(p); report(); return false;
     }
+    p.outside = clamp;
     return true;
   }
   function optionsFor(p,phase,force=false) {
@@ -568,10 +573,10 @@
     const candidates = [];
     for (const p of tasks) {
       if (!valid(p) || p.skip) { tasks.delete(p); continue; }
-      if (!p.block.near && p.block.observed) continue;
       const r = p.owner.getBoundingClientRect();
-      if (!p.block.near && (r.bottom<0 || r.top>innerHeight)) continue;
-      p.priority = document.hidden ? 2 : (r.bottom > 0 && r.top < innerHeight ? 0 : 1);
+      const onScreen = r.bottom > 0 && r.top < innerHeight;
+      if (!p.block.near && !onScreen) continue;
+      p.priority = document.hidden ? 2 : (onScreen ? 0 : 1);
       p.distance = r.top >= 0 ? r.top : Math.max(0,-r.bottom) + innerHeight*.8;
       candidates.push(p);
     }
