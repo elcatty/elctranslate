@@ -1,0 +1,1 @@
+[data-lume="translation"][data-lume-badge]::after{content:attr(data-lume-badge);display:inline-block;font-size:.76em;line-height:1.35;opacity:.75;margin-left:.55em;padding:.04em .42em;border-radius:5px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);vertical-align:1px;white-space:nowrap;pointer-events:none}

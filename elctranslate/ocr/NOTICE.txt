@@ -1,0 +1,14 @@
+Local OCR assets for Lume
+
+The worker, API and LSTM core are from Tesseract.js and Tesseract.js-core
+7.0.0, distributed under Apache 2.0 (LICENSE.md and LICENSE-CORE).
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+
+The English model eng.traineddata.gz is the 4.0.0_best_int variant from
+@tesseract.js-data/eng 1.0.0, a repackaging of Tesseract's English
+trained data. The Tesseract data is distributed under Apache 2.0.
+https://github.com/naptha/tessdata
+https://github.com/tesseract-ocr/tessdata_best
+
+The browser runtime loads these files exclusively from the extension.

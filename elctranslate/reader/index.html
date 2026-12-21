@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>elctranslate · PDF 双语阅读</title>
+<link rel="icon" href="../icons/48.png">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./reader.js"></script>
+</head>
+<body>
+<header class="glass">
+  <div class="brand"><img src="../icons/128.png" alt="" width="31" height="31"><strong>elctranslate</strong>
+    <button class="tool loaded" id="toc" title="显示或隐藏目录" data-icon="toc"></button>
+    <span id="filename">PDF 阅读器</span>
+  </div>
+  <div class="loaded tools">
+    <div class="switch"><button id="bi" aria-pressed="true">双语</button><button id="raw" aria-pressed="false">原版</button></div>
+    <div class="pages">
+      <button id="prev" title="上一页" data-icon="left"></button>
+      <input id="jump" aria-label="输入页码后回车" type="text" inputmode="numeric" value="1" size="3">
+      <span id="count"></span>
+      <button id="next" title="下一页" data-icon="right"></button>
+    </div>
+    <div class="pages"><button id="minus" title="缩小" data-icon="minus"></button><button id="zoom" title="恢复比例">100%</button><button id="plus" title="放大" data-icon="plus"></button></div>
+  </div>
+  <div class="actions">
+    <button title="选择 PDF 文件" data-icon="folder" id="open"></button>
+    <button title="双语搜索" id="find" class="loaded" data-icon="search"></button>
+    <button title="阅读侧边栏" data-icon="side" id="panel"></button>
+    <button title="翻译设置" id="prefs" data-icon="settings"></button>
+    <button id="export" class="primary loaded" data-icon="save">导出</button>
+  </div>
+</header>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<main id="intro">
+  <div id="drop" class="glass">
+    <div id="sheets" aria-hidden="true">
+      <div></div>
+      <div><b>Aa</b><i></i><i></i><i></i></div>
+      <div><b>译</b><i></i><i></i><i></i></div>
+    </div>
+    <h1>打开 PDF，开始双语阅读</h1>
+    <p>拖入一篇英文论文，或从电脑选择文件</p>
+    <button id="choose" class="primary" data-icon="folder">选择 PDF</button>
+    <small id="hint">文档在本机解析，译文使用你启用的翻译服务。</small>
+  </div>
+</main>
+<div id="workspace" hidden>
+  <aside id="sidebar">
+    <div id="searchrow"><input type="search" id="query" placeholder="搜索原文或译文" aria-label="搜索原文或译文"><button id="clear" title="清空搜索" data-icon="x"></button></div>
+    <h2 id="navTitle">文档目录</h2>
+    <nav id="outline"></nav><nav id="results" hidden></nav>
+    <div id="assist">
+      <p id="mode"></p><p id="progress"></p>
+      <progress max="1" value="0" aria-label="翻译进度"></progress>
+      <button id="retry" data-icon="retry">重试未完成的段落</button>
+      <button id="native" hidden>用 Edge 原生阅读器打开</button>
+      <button id="download" data-icon="save">保存原始 PDF</button>
+    </div>
+  </aside>
+  <div id="scroll" tabindex="0"><div id="book"></div></div>
+</div>
+<div id="pick" class="glass" hidden>
+  <button data-phase="quick">翻译</button><button data-phase="explain">解释</button><button id="copySelection">复制</button>
+  <p hidden></p>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" class="glass">
+  <div class="dialog-head"><h2>导出双语文献</h2><button id="cancel" title="关闭" data-icon="x"></button></div>
+  <p id="summary"></p>
+  <div id="formats">
+    <button data-format="pdf" data-icon="print">双语 PDF <small>打印时选择“另存为 PDF”</small></button>
+    <button data-format="md" data-icon="file">Markdown <small>适合笔记和编辑</small></button>
+    <button data-format="html" data-icon="file">离线 HTML <small>可在浏览器中独立打开</small></button>
+  </div>
+  <label><input type="checkbox" id="retain" checked> 附上含图表、公式或复杂排版的原页</label>
+  <p id="exportStatus"></p>
+</dialog>
+<div id="print"></div>
+</body>
+</html>

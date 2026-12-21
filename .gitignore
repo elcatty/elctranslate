@@ -1,0 +1,7 @@
+# Release archives are attached to GitHub Releases, not committed.
+elctranslate-Edge-v*.zip
+
+# Local test artifacts
+*.log
+Thumbs.db
+.DS_Store
