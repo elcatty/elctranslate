@@ -1,5 +1,7 @@
 // Limit prompts to terms matched in the source so unrelated terms never leave the device.
 export const builtins=Object.fromEntries(Object.entries({
+  "commit":"提交","commits":"提交","repository":"仓库","repositories":"仓库","pull request":"拉取请求","pull requests":"拉取请求",
+  "issue":"议题","issues":"议题","insights":"洞察",
   "artificial intelligence":"人工智能","machine learning":"机器学习","deep learning":"深度学习","reinforcement learning":"强化学习",
   "representation learning":"表征学习","supervised learning":"监督学习","self-supervised learning":"自监督学习","unsupervised learning":"无监督学习","transfer learning":"迁移学习",
   "federated learning":"联邦学习","continual learning":"持续学习","contrastive learning":"对比学习","few-shot learning":"少样本学习","in-context learning":"上下文学习",
@@ -35,6 +37,9 @@ export const builtins=Object.fromEntries(Object.entries({
   "differential privacy":"差分隐私","homomorphic encryption":"同态加密","human-computer interaction":"人机交互"
 }));
 const common={
+  'commit':'提交','commits':'提交','repository':'仓库','repositories':'仓库','pull request':'拉取请求','pull requests':'拉取请求',
+  'issue':'议题','issues':'议题','insights':'洞察','code':'代码','actions':'Actions','projects':'项目',
+  'security and quality':'安全与质量','wiki':'Wiki','discussions':'讨论','sponsors':'赞助者',
   'abstract':'摘要','keywords':'关键词','references':'参考文献','introduction':'引言','background':'背景','related work':'相关工作','results':'结果',
   'discussion':'讨论','methods':'方法','conclusions':'结论','conclusion':'结论','limitations':'局限性','acknowledgments':'致谢','full text':'全文',
   'view full text':'查看全文','cited references':'被引参考文献','view pdf':'查看 PDF','download pdf':'下载 PDF','read more':'阅读更多','learn more':'了解更多',

@@ -4,9 +4,9 @@
 
 - 扩展目录：`E:\工作\tools\翻译工具\elctranslate`
 - GitHub：[elcatty/elctranslate](https://github.com/elcatty/elctranslate)
-- 发布包：[Release v1.2.1](https://github.com/elcatty/elctranslate/releases/tag/v1.2.1)
+- 发布包：[Release v1.2.2](https://github.com/elcatty/elctranslate/releases/tag/v1.2.2)
 - 安装与使用：[使用说明.md](./使用说明.md)
-- 当前版本：`1.2.1`
+- 当前版本：`1.2.2`
 - 已验证环境：Microsoft Edge `159.0.4402.72`（Windows）
 
 ## 1. 原压缩包是做什么的
@@ -62,6 +62,7 @@
 - **独立词典页**：扩展图标 → “词典”，或侧边栏“查词典”，可输入单词查询，支持复制/导出 Markdown 和朗读单词。
 - **词典开关与隐私**：设置 → 阅读偏好 → “在线词典详解”可关闭；网站规则为“仅限本地”时跳过在线词典。
 - **修复搜索结果漏译（1.2.1）**：短标题链接不再被误判为按钮；带 `line-clamp` / `ellipsis` 的摘要会把译文插到原文块后面；屏幕内可见但 `IntersectionObserver` 未标记为 near 的段落也会优先翻译。
+- **补充 GitHub 术语（1.2.2）**：`commit/commits` → 提交、`repository` → 仓库、`pull request` → 拉取请求、`issue` → 议题、`insights` → 洞察等，避免把 GitHub 的 Commits 译成“承诺”。
 
 ## 4. 目录结构
 
@@ -104,6 +105,7 @@ E:\工作\tools\翻译工具\
 - 划词选中 `Attention`：工具条出现“词典”按钮，点击后在页面浮窗内显示完整词条；
 - 词典结果缓存命中（第二次查询显示“本机缓存”）；
 - 英文版 Bing 搜索页首屏结果标题和摘要翻译完整，带 `line-clamp` 的摘要译文显示在原文块下方；
+- GitHub 提交活动页的 `Commits` 显示为“提交”，`Insights` 显示为“洞察”；
 - 扩展脚本全部通过 `node --check`，`manifest.json` 通过 JSON 解析。
 
 测试脚本位于 `E:\工作\ai相关内容\elctranslate\scripts\`。
